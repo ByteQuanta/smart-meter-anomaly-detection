@@ -1,0 +1,33 @@
+dataset:
+  timestamp_column: Timestamp
+  value_column: Electricity_Consumed
+
+schema:
+  required_columns:
+    - timestamp
+    - value
+
+completeness:
+  max_missing_ratio: 0.01
+  severity: warning
+
+time_series:
+  expected_granularity: "30min"
+
+  checks:
+    duplicate_timestamps:
+      severity: error
+
+    missing_timestamps:
+      max_gap_ratio: 0.005
+      severity: warning
+
+    non_monotonic_time:
+      severity: error
+
+    constant_series:
+      max_constant_ratio: 0.2
+      severity: warning
+
+
+

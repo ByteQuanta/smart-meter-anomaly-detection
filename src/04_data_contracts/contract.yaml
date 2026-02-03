@@ -1,0 +1,50 @@
+dataset:
+  name: smart_meter_electricity
+  owner: data-science
+  domain: energy
+  frequency: "30min"
+
+schema:
+  columns:
+    Timestamp:
+      type: datetime
+      required: true
+
+    Electricity_Consumed:
+      type: numeric
+      required: true
+      min: 0
+
+    Temperature:
+      type: numeric
+      required: false
+
+    Humidity:
+      type: numeric
+      required: false
+
+    Wind_Speed:
+      type: numeric
+      required: false
+
+    Avg_Past_Consumption:
+      type: numeric
+      required: false
+
+    Anomaly_Label:
+      type: integer
+      required: false
+      allowed_values: [0, 1]
+
+time_series:
+  timestamp_column: Timestamp
+  expected_granularity: "30min"
+  allow_gaps: false
+  max_gap_ratio: 0.005
+
+quality_guards:
+  max_missing_ratio: 0.01
+  max_constant_ratio: 0.2
+
+enforcement:
+  on_violation: fail   # fail | warn

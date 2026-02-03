@@ -1,0 +1,37 @@
+name: smart-meter-anomaly
+channels:
+  - conda-forge
+dependencies:
+  # Core
+  - python=3.10
+  - pip
+
+  # Data handling
+  - numpy
+  - pandas
+  - pyarrow
+  - fastparquet
+
+  # Time series
+  - scipy
+  - statsmodels
+
+  # ML
+  - scikit-learn
+
+  # Visualization (EDA / debugging)
+  - matplotlib
+  - seaborn
+
+  # Config & utils
+  - pyyaml
+  - python-dateutil
+  - pytz
+
+  # Dev & notebooks
+  - jupyter
+  - ipykernel
+
+  # Pip-only packages
+  - pip:
+      - kagglehub

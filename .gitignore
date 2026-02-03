@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+
+# Environments
+.env
+.venv/
+conda-env/
+
+# Data & Artifacts
+data/**/*
+!data/README.md
+reports/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

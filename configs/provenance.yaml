@@ -1,0 +1,28 @@
+dataset:
+  name: smart_meter_electricity
+  domain: energy
+  granularity: 30min
+
+entities:
+  entity_columns:
+    - meter_id
+    - household_id
+    - client_id
+
+hard_checks:
+  timestamp_present:
+    column: timestamp
+    severity: error
+
+  measurement_present:
+    column: consumption
+    severity: error
+
+  minimum_rows:
+    threshold: 10000
+    severity: warning   # 🔴 kritik nokta
+
+expectations:
+  monotonic_time: true
+  single_timezone: true
+
